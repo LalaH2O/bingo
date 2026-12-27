@@ -35,7 +35,6 @@
           <label class="field-label prompts-label" for="prompts">Square prompts</label>
           <div class="prompt-actions">
             <span>one per line</span>
-            <button id="clear-empty" class="text-button" type="button" disabled>Clear empty lines</button>
           </div>
           <textarea id="prompts" name="prompts" rows="12" spellcheck="false"></textarea>
           <p class="field-hint" id="prompt-count" aria-live="polite"></p>
@@ -45,7 +44,10 @@
         <section class="preview panel" aria-labelledby="preview-title">
           <div class="panel-heading preview-heading">
             <h2 id="preview-title">Bingo card</h2>
-            <button id="shuffle" class="quiet-button" type="button">Shuffle</button>
+            <div class="preview-actions">
+              <button id="clear-empty" class="quiet-button" type="button" disabled>Clear empty lines</button>
+              <button id="shuffle" class="quiet-button" type="button">Shuffle</button>
+            </div>
           </div>
           <div class="bingo-card-wrap">
             <div id="bingo-grid" class="bingo-grid" role="group" aria-label="Bingo squares"></div>

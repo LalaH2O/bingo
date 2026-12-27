@@ -177,22 +177,10 @@ h2 {
   font-size: 10px;
 }
 
-.text-button {
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 10px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.text-button:disabled {
-  color: var(--muted);
-  cursor: default;
-  opacity: .5;
-  text-decoration: none;
+.preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #prompts {
@@ -246,6 +234,16 @@ h2 {
 .copy-button:hover,
 .theme-toggle:hover {
   border-color: var(--accent);
+}
+
+.quiet-button:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: .5;
+}
+
+.quiet-button:disabled:hover {
+  border-color: var(--line);
 }
 
 .form-message {
