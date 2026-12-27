@@ -14,7 +14,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
    ```powershell
    git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   git add index.html app.js styles.css README.md .github/workflows/pages.yml
+   git add index.html app.js styles.css README.md bingo.svg .github/workflows/pages.yml
    git commit -m "Add bingo card app"
    git push -u origin master
    ```
@@ -25,3 +25,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 ## Save and share a card
 
 The dimensions, prompts, and marked squares are encoded in the page URL. The prompt count turns red until every square has exactly one prompt. Use **Shuffle** to mix the prompts, **Copy link** to share the card, and the theme toggle to switch between grayscale light and dark modes. Bookmark the address to return to the same card later. No account or backend is needed.
+
+## Favicon
+
+The simple bingo-card favicon is from [Icon Pantry](https://iconpantry.com/icons/bingo-card), which lists it as free for personal and commercial use with no attribution required.
