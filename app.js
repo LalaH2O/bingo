@@ -32,6 +32,7 @@ const grid = document.querySelector("#bingo-grid");
 const promptCount = document.querySelector("#prompt-count");
 const formMessage = document.querySelector("#form-message");
 const copyMessage = document.querySelector("#copy-message");
+const clearEmptyButton = document.querySelector("#clear-empty");
 
 function getDefaultState() {
   return {
@@ -110,6 +111,7 @@ function syncUrl(card) {
 
 function render(card) {
   boardSizeInput.value = String(card.rows);
+  updateClearButton();
   grid.replaceChildren();
   grid.style.gridTemplateColumns = `repeat(${card.columns}, minmax(0, 1fr))`;
   const squareCount = card.rows * card.columns;
@@ -170,6 +172,12 @@ function render(card) {
     : `${filled} prompts entered · exactly ${squareCount} needed`;
 }
 
+function updateClearButton() {
+  const lines = promptsInput.value.split(/\r?\n/);
+  clearEmptyButton.disabled = promptsInput.value.length === 0 ||
+    !lines.some((line) => line.trim().length === 0);
+}
+
 function movePrompt(fromIndex, toIndex) {
   if (!Number.isInteger(fromIndex) || fromIndex < 0 || fromIndex >= state.rows * state.columns || fromIndex === toIndex) {
     return;
@@ -198,9 +206,38 @@ function movePrompt(fromIndex, toIndex) {
 }
 
 function updateFromInputs() {
+  updateClearButton();
   formMessage.textContent = "";
   try {
     state = getFormState();
+    syncUrl(state);
+    render(state);
+  } catch (error) {
+    formMessage.textContent = error.message;
+  }
+}
+
+function clearEmptyLines() {
+  formMessage.textContent = "";
+  try {
+    const current = getFormState();
+    const prompts = [];
+    const newIndexByOld = new Map();
+    current.prompts.forEach((prompt, index) => {
+      if (prompt.length > 0) {
+        newIndexByOld.set(index, prompts.length);
+        prompts.push(prompt);
+      }
+    });
+
+    state = {
+      ...current,
+      prompts,
+      marked: current.marked
+        .filter((index) => newIndexByOld.has(index))
+        .map((index) => newIndexByOld.get(index))
+    };
+    promptsInput.value = prompts.join("\n");
     syncUrl(state);
     render(state);
   } catch (error) {
@@ -230,6 +267,8 @@ render(state);
 for (const input of [boardSizeInput, promptsInput]) {
   input.addEventListener("input", updateFromInputs);
 }
+
+clearEmptyButton.addEventListener("click", clearEmptyLines);
 
 document.querySelector("#shuffle").addEventListener("click", () => {
   const squareCount = state.rows * state.columns;

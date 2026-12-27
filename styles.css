@@ -167,15 +167,32 @@ h2 {
   font-size: 10px;
 }
 
-.prompts-label {
+.prompt-actions {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-}
-
-.prompts-label span {
+  gap: 8px;
+  margin: -4px 0 5px;
   color: var(--muted);
   font-size: 10px;
-  font-weight: 400;
+}
+
+.text-button {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.text-button:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: .5;
+  text-decoration: none;
 }
 
 #prompts {
