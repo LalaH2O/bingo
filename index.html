@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f3f3">
+    <title>Bingo card maker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="workspace">
+        <section class="editor panel" aria-labelledby="editor-title">
+          <div class="panel-heading">
+            <h1 id="editor-title">Card setup</h1>
+            <div class="panel-tools">
+              <p class="panel-note">Updates as you type</p>
+              <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+                <span id="theme-icon" aria-hidden="true">◐</span>
+              </button>
+            </div>
+          </div>
+
+          <fieldset class="size-fields">
+            <legend class="field-label">Square grid size</legend>
+            <label>
+              <span>Squares per side</span>
+              <input id="board-size" name="size" type="number" min="1" value="5" required>
+            </label>
+            <span class="size-hint">1 or more per side</span>
+          </fieldset>
+
+          <label class="field-label prompts-label" for="prompts">
+            Square prompts <span>one per line</span>
+          </label>
+          <textarea id="prompts" name="prompts" rows="12" spellcheck="false"></textarea>
+          <p class="field-hint" id="prompt-count" aria-live="polite"></p>
+          <p class="form-message" id="form-message" role="status"></p>
+        </section>
+
+        <section class="preview panel" aria-labelledby="preview-title">
+          <div class="panel-heading preview-heading">
+            <h2 id="preview-title">Bingo card</h2>
+            <button id="shuffle" class="quiet-button" type="button">Shuffle</button>
+          </div>
+          <div class="bingo-card-wrap">
+            <div id="bingo-grid" class="bingo-grid" role="group" aria-label="Bingo squares"></div>
+          </div>
+          <div class="card-footer">
+            <p>Tap to mark · drag to rearrange · progress saves in the link.</p>
+            <button id="copy-link" class="copy-button" type="button">Copy link</button>
+          </div>
+          <p class="copy-message" id="copy-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
