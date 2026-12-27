@@ -8,6 +8,7 @@
   --field: #ffffff;
   --square: #f0f0f0;
   --square-ink: #292929;
+  --square-marked: #ffffff;
   --accent: #252525;
   --invalid: #c62828;
   font-family: "Segoe UI", sans-serif;
@@ -25,6 +26,7 @@
   --field: #1b1b1b;
   --square: #303030;
   --square-ink: #e1e1e1;
+  --square-marked: #444444;
   --accent: #e0e0e0;
   --invalid: #ff8585;
 }
@@ -302,16 +304,7 @@ h2 {
 }
 
 .bingo-square.is-marked {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--page);
-}
-
-.bingo-square.is-marked::after {
-  content: "✓";
-  margin-top: 2px;
-  font-size: 11px;
-  font-weight: 700;
+  background: var(--square-marked);
 }
 
 .card-footer {

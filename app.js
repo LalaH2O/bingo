@@ -109,6 +109,14 @@ function syncUrl(card) {
   window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
 }
 
+function toggleSquare(index) {
+  state.marked = state.marked.includes(index)
+    ? state.marked.filter((markedIndex) => markedIndex !== index)
+    : [...state.marked, index];
+  syncUrl(state);
+  render(state);
+}
+
 function render(card) {
   boardSizeInput.value = String(card.rows);
   updateClearButton();
@@ -129,25 +137,39 @@ function render(card) {
     square.setAttribute("aria-pressed", String(marked));
     square.setAttribute("aria-label", `${label}${marked ? ", marked" : ""}, drag to rearrange`);
     square.addEventListener("click", () => {
-      if (draggedIndex !== null) {
+      if (draggedIndex !== null || suppressClickAfterDrag) {
+        suppressClickAfterDrag = false;
         return;
       }
-      state.marked = marked
-        ? state.marked.filter((markedIndex) => markedIndex !== index)
-        : [...state.marked, index];
-      syncUrl(state);
-      render(state);
+      toggleSquare(index);
+    });
+    square.addEventListener("pointerdown", () => {
+      suppressClickAfterDrag = false;
     });
     square.addEventListener("dragstart", (event) => {
       draggedIndex = index;
+      suppressClickAfterDrag = true;
+      draggedOverDifferentSquare = false;
       event.dataTransfer.effectAllowed = "move";
       event.dataTransfer.setData("text/plain", String(index));
       square.classList.add("is-dragging");
     });
-    square.addEventListener("dragend", () => {
+    square.addEventListener("dragend", (event) => {
+      const releaseTarget = document
+        .elementFromPoint(event.clientX, event.clientY)
+        ?.closest(".bingo-square");
+      if (releaseTarget === square && !draggedOverDifferentSquare) {
+        toggleSquare(index);
+      }
       draggedIndex = null;
+      draggedOverDifferentSquare = false;
       square.classList.remove("is-dragging");
       grid.querySelectorAll(".drop-target").forEach((target) => target.classList.remove("drop-target"));
+    });
+    square.addEventListener("dragenter", () => {
+      if (draggedIndex !== null && draggedIndex !== index) {
+        draggedOverDifferentSquare = true;
+      }
     });
     square.addEventListener("dragover", (event) => {
       event.preventDefault();
@@ -259,6 +281,8 @@ function setTheme(theme, save = true) {
 }
 
 let draggedIndex = null;
+let suppressClickAfterDrag = false;
+let draggedOverDifferentSquare = false;
 let state = readStateFromUrl();
 boardSizeInput.value = String(state.rows);
 promptsInput.value = state.prompts.join("\n");
