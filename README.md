@@ -28,4 +28,4 @@ The dimensions, prompts, and marked squares are encoded in the page URL. The pro
 
 ## Favicon
 
-The simple bingo-card favicon is from [Icon Pantry](https://iconpantry.com/icons/bingo-card), which lists it as free for personal and commercial use with no attribution required.
+The bingo-card favicon is a custom SVG drawn in code for this project; it uses no external artwork or image generation.
